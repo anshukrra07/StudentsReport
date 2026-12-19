@@ -69,7 +69,11 @@ mongoose.connect(MONGO_URI)
     console.log('✅ MongoDB Connected');
     startScheduleCron();   // start after DB is ready
   })
-  .catch(err => console.error('❌ MongoDB Error:', err));
+  .catch(err => {
+    console.error('❌ MongoDB connection failed. The service cannot start without a database connection.');
+    console.error(err);
+    process.exit(1);
+  });
 
 app.use('/api/auth',     authLimiter, authRoutes);
 app.use('/api/audit',    auditRoutes);

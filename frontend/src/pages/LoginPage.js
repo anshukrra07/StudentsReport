@@ -26,7 +26,8 @@ function VoiceWaveform({ active }) {
 
 export default function LoginPage() {
   const { login } = useAuth();
-  const showDemoAccess = process.env.NODE_ENV === 'development';
+  const showDemoAccess = process.env.NODE_ENV === 'development'
+    || process.env.REACT_APP_SHOW_DEMO_ACCESS === 'true';
   const [form,   setForm]    = useState({ username:'', password:'' });
   const [error,  setError]   = useState('');
   const [loading,setLoad]    = useState(false);
